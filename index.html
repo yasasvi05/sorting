@@ -64,6 +64,51 @@
           <div class="complexity-item">✗ Unstable</div>
         </div>
       </div>
+
+      <div class="algorithm-card" data-algorithm="selection">
+        <div class="algorithm-icon">
+          <i class="fas fa-mouse-pointer"></i>
+        </div>
+        <h2 class="algorithm-title">Selection Sort</h2>
+        <p class="algorithm-desc">
+          Finds the minimum element from the unsorted part and puts it at the beginning, building the sorted array one element at a time.
+        </p>
+        <div class="complexity">
+          <div class="complexity-item">⏱️ Time: O(n²)</div>
+          <div class="complexity-item">💾 Space: O(1)</div>
+          <div class="complexity-item">✗ Unstable</div>
+        </div>
+      </div>
+
+      <div class="algorithm-card" data-algorithm="bubble">
+        <div class="algorithm-icon">
+          <i class="fas fa-water"></i>
+        </div>
+        <h2 class="algorithm-title">Bubble Sort</h2>
+        <p class="algorithm-desc">
+          Repeatedly steps through the list, compares adjacent elements and swaps them if they are in the wrong order.
+        </p>
+        <div class="complexity">
+          <div class="complexity-item">⏱️ Time: O(n²)</div>
+          <div class="complexity-item">💾 Space: O(1)</div>
+          <div class="complexity-item">✓ Stable</div>
+        </div>
+      </div>
+
+      <div class="algorithm-card" data-algorithm="insertion">
+        <div class="algorithm-icon">
+          <i class="fas fa-sort"></i>
+        </div>
+        <h2 class="algorithm-title">Insertion Sort</h2>
+        <p class="algorithm-desc">
+          Builds the final sorted array one item at a time by inserting each element into its proper position.
+        </p>
+        <div class="complexity">
+          <div class="complexity-item">⏱️ Time: O(n²)</div>
+          <div class="complexity-item">💾 Space: O(1)</div>
+          <div class="complexity-item">✓ Stable</div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -76,8 +121,8 @@
       <div class="controls-section">
         <h3><i class="fas fa-cog"></i> Configuration</h3>
         <div class="input-field">
-          <label>Array Size (5-50)</label>
-          <input id="arraySize" type="number" min="5" max="50" value="20" />
+          <label>Array Size (5-10)</label>
+          <input id="arraySize" type="number" min="5" max="10" value="10" />
         </div>
         <button id="generateBtn" class="btn btn-primary">
           <i class="fas fa-random"></i> Generate New Array
@@ -134,10 +179,6 @@
             <div class="stat-value" id="swaps">0</div>
             <div class="stat-label">Swaps</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-value" id="arrayAccess">0</div>
-            <div class="stat-label">Array Access</div>
-          </div>
         </div>
       </div>
 
@@ -154,9 +195,15 @@
             <i class="fas fa-check"></i> Sorted
           </div>
           <div class="legend-item pivot">
-            <i class="fas fa-location-arrow"></i> Pivot
+            <i class="fas fa-location-arrow"></i> Pivot/Root
           </div>
         </div>
+      </div>
+
+      <div class="controls-section">
+        <button id="viewCodeBtn" class="btn btn-secondary">
+          <i class="fas fa-code"></i> View Complete Code
+        </button>
       </div>
     </div>
 
@@ -172,6 +219,12 @@
           <i class="fas fa-chart-bar"></i>
           <p>Click "Generate New Array" to begin</p>
         </div>
+      </div>
+
+      <!-- Heap Tree Visualization (only shown for heap sort) -->
+      <div class="heap-tree-container" id="heapTreeContainer" style="display: none;">
+        <h3><i class="fas fa-sitemap"></i> Binary Heap Tree</h3>
+        <div id="heapTree" class="heap-tree"></div>
       </div>
 
       <div class="log-container">
@@ -193,6 +246,21 @@
         </div>
         <pre id="codePane" class="code"><code id="codeContent">
 <span data-line="select">// Select an algorithm to view its implementation</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Code Modal -->
+  <div class="code-modal" id="codeModal">
+    <div class="code-modal-content">
+      <div class="code-modal-header">
+        <h2><i class="fas fa-code"></i> <span id="modalCodeTitle">Complete Code</span></h2>
+        <button class="close-modal-btn" id="closeModalBtn">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="code-modal-body">
+        <pre id="modalCodeContent"></pre>
       </div>
     </div>
   </div>
